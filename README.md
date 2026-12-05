@@ -39,7 +39,7 @@ is not redistributed here.
 
 **Task.** Each method gets a variant spelling and ranks all 5,211 common spellings. It is
 correct at top-1 when the dataset's common form is ranked first. The 95% intervals are
-bootstrap intervals over queries. Results are also split by the edit distance between the
+bootstrap intervals over words (all variants of a word are resampled together). Results are also split by the edit distance between the
 variant and its common form.
 
 | Method | Top-1 [95% CI] | Top-5 | Top-1, distance 1 | 2 | 3+ |
