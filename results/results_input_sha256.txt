@@ -1,0 +1,1 @@
+662a6a073401b59591a5f28ac0e8bade26c64e4d38271ed45af92fb1669fcf3e  /Users/guest1/Downloads/Roman Urdu Word Variations and Normalized Sentiment Review Dataset (RUWV-NSR)/Roman Urdu words and English Translation with spelling variation.csv

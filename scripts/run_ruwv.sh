@@ -18,5 +18,5 @@ P
 )
 [ -n "$SHEET" ] || { echo "No RUWV-NSR word sheet found under $ROOT. Download and unzip the dataset first."; exit 1; }
 echo "using $SHEET"
-shasum -a 256 "$SHEET" | tee results_input_sha256.txt
+shasum -a 256 "$SHEET" | tee results/results_input_sha256.txt
 PYTHONPATH=src python3 -m variantlab.cli --data "$SHEET" --out results
