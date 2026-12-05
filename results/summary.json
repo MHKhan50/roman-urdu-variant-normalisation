@@ -1,0 +1,73 @@
+{
+  "version": "0.2.0",
+  "pairs": 16079,
+  "lexicon": 5211,
+  "queries": 10865,
+  "words_with_variants": 4837,
+  "collisions": 0,
+  "collision_share": 0.0,
+  "same_phonetic_key_share": 0.8512,
+  "methods": {
+    "identity": {
+      "top1": 0.0,
+      "top1_ci95": [
+        0.0,
+        0.0
+      ],
+      "top5": 0.0
+    },
+    "edit": {
+      "top1": 0.5313,
+      "top1_ci95": [
+        0.52,
+        0.5429
+      ],
+      "top5": 0.8219
+    },
+    "ngram": {
+      "top1": 0.5576,
+      "top1_ci95": [
+        0.5468,
+        0.5689
+      ],
+      "top5": 0.823
+    },
+    "phonetic": {
+      "top1": 0.7098,
+      "top1_ci95": [
+        0.6978,
+        0.7203
+      ],
+      "top5": 0.939
+    }
+  },
+  "by_distance": {
+    "1": {
+      "queries": 6863,
+      "identity": 0.0,
+      "edit": 0.6774,
+      "ngram": 0.7449,
+      "phonetic": 0.8284
+    },
+    "2": {
+      "queries": 3080,
+      "identity": 0.0,
+      "edit": 0.3172,
+      "ngram": 0.2844,
+      "phonetic": 0.5601
+    },
+    "3+": {
+      "queries": 922,
+      "identity": 0.0,
+      "edit": 0.1594,
+      "ngram": 0.0759,
+      "phonetic": 0.3275
+    }
+  },
+  "without_collisions": {
+    "identity": 0.0,
+    "edit": 0.5313,
+    "ngram": 0.5576,
+    "phonetic": 0.7098
+  }
+}

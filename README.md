@@ -30,7 +30,50 @@ the share of variants that are themselves another word's common spelling (unavoi
 normaliser), and the share that share their common form's phonetic key.
 
 ## Results
-To be filled from `results/summary.md` after the run on RUWV-NSR.
+
+**Data.** RUWV-NSR, Roman Urdu Word Variations and Normalized Sentiment Review Dataset
+(Mendeley Data, v5, doi:10.17632/v5jfhsvtmd.5). The word sheet gives 10,865 variant
+spellings of 4,837 words. Each variant is mapped to one of 5,211 common spellings.
+The SHA-256 of the input file is in `results/results_input_sha256.txt`. The dataset itself
+is not redistributed here.
+
+**Task.** Each method gets a variant spelling and ranks all 5,211 common spellings. It is
+correct at top-1 when the dataset's common form is ranked first. The 95% intervals are
+bootstrap intervals over queries. Results are also split by the edit distance between the
+variant and its common form.
+
+| Method | Top-1 [95% CI] | Top-5 | Top-1, distance 1 | 2 | 3+ |
+|---|---|---|---|---|---|
+| Identity (no change) | 0.000 [0.000, 0.000] | 0.000 | 0.000 | 0.000 | 0.000 |
+| Edit distance | 0.531 [0.520, 0.543] | 0.822 | 0.677 | 0.317 | 0.159 |
+| Character n-gram cosine | 0.558 [0.547, 0.569] | 0.823 | 0.745 | 0.284 | 0.076 |
+| **Phonetic key + edit distance** | **0.710 [0.698, 0.720]** | **0.939** | **0.828** | **0.560** | **0.328** |
+
+The number of queries at edit distance 1 / 2 / 3+ is 6,863 / 3,080 / 922.
+
+No variant is also another word's common spelling, so the mapping has no built-in
+ambiguity. 85.1% of variants share the phonetic key of their common form.
+
+**Findings.**
+
+- The phonetic key with edit-distance tie-breaking is the best method: 71.0% top-1 and
+  93.9% top-5. That is 17.9 points above plain edit distance, and the intervals do not
+  overlap.
+- The gain grows as the spellings move further apart. At distance 2 it scores 0.560
+  against 0.317, and at distance 3+ it scores 0.328 against 0.159. Vowel and doubled-letter
+  changes cost a lot under edit distance but are free under the key.
+- Character n-grams beat edit distance on near variants (distance 1). They are the weakest
+  method on distant ones (distance 3+).
+- 85.1% of variants share the key, but top-1 is only 71.0%. This gap suggests that several
+  common forms often share one key. Breaking those ties needs sentence context, which is the
+  next step.
+
+**Limitations.**
+
+- This is a closed-vocabulary test: the correct form is always among the candidates.
+- Each word is scored on its own, without the sentence it came from.
+- There is one dataset.
+- The phonetic rules were written by hand for Roman Urdu, before this run.
 
 ## Run
 ```bash
