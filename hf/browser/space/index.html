@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Urdu Spelling Normaliser</title>
+<style>
+  :root { --blue:#1f5fb4; --ink:#1d2330; --muted:#5c6475; --line:#e3e6ec; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); max-width: 860px; margin: 32px auto; padding: 0 18px; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  label { font-weight: 600; display: block; margin: 16px 0 6px; }
+  textarea, input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+  button { margin-top: 14px; background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 10px 22px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #status { color: var(--muted); margin-top: 10px; min-height: 1.5em; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  td.out { font-weight: 600; }
+  .tag { font-size: .8rem; padding: 2px 8px; border-radius: 10px; background: #eaf1fb; color: var(--blue); white-space: nowrap; }
+  .tag.guess { background: #fff6d6; color: #8a6d00; }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 12px; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<h1>Roman Urdu spelling normaliser</h1>
+<p class="lead">Maps variant spellings (<i>khushee</i>, <i>zindgi</i>) to a common form with a fine-tuned ByT5-small model,
+running in your browser: nothing you type is sent anywhere.</p>
+
+<label for="words">Words to normalise (space-separated, up to 20)</label>
+<input id="words" value="khushee zindgi muhabat">
+
+<label for="lex">Accepted spellings (optional; one per line or comma-separated)</label>
+<textarea id="lex" rows="3">khushi, zindagi, mohabbat</textarea>
+
+<button id="go" disabled>Loading model…</button>
+<div id="status">Downloading the model (about 300 MB, once; your browser keeps it afterwards).</div>
+<table id="out" hidden>
+  <thead><tr><th>Input</th><th>Output</th><th>Chosen from</th><th>Top 5 candidates</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<footer>
+  With a list of accepted spellings the model was right 83% of the time on unseen words (three word splits), against
+  71% for a hand-written phonetic key; its raw first guess alone was right about 34% of the time.
+  <a href="https://huggingface.co/MHkhan50/roman-urdu-byt5-small-spelling-normaliser">Model card</a> ·
+  <a href="https://github.com/MHKhan50/roman-urdu-variant-normalisation">Code</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
