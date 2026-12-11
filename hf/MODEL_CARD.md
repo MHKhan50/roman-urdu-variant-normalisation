@@ -9,7 +9,6 @@ tags:
 - spelling-normalisation
 - byt5
 - text-normalization
-- text2text-generation
 metrics:
 - accuracy
 ---
