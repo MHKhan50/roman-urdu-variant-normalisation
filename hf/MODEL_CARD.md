@@ -3,12 +3,13 @@ license: apache-2.0
 language:
 - ur
 base_model: google/byt5-small
-pipeline_tag: text2text-generation
+pipeline_tag: text-generation
 tags:
 - roman-urdu
 - spelling-normalisation
 - byt5
 - text-normalization
+- text2text-generation
 metrics:
 - accuracy
 ---
@@ -67,6 +68,9 @@ doi:10.17632/v5jfhsvtmd.5 (CC BY 4.0). The dataset is not redistributed here.
 - Closed vocabulary: the correct form is assumed to be in the lexicon.
 - One dataset of informal review text; other domains (medical, SMS) may differ.
 - Trained on 80% of the words, so the lexicon you supply matters more than the model's own guess.
+
+## Demo
+Try it in the browser: https://huggingface.co/spaces/MHkhan50/roman-urdu-spelling-normaliser
 
 ## Code
 https://github.com/MHKhan50/roman-urdu-variant-normalisation (`gpu/byt5_normaliser.py`)
