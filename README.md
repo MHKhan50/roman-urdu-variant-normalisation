@@ -75,6 +75,35 @@ ambiguity. 85.1% of variants share the phonetic key of their common form.
 - There is one dataset.
 - The phonetic rules were written by hand for Roman Urdu, before this run.
 
+## Learned normaliser: ByT5-small (GPU)
+
+`gpu/byt5_normaliser.py` fine-tunes ByT5-small (byte-level, so no Roman Urdu vocabulary is needed) to map a variant to
+its common spelling. Words are split 80/10/10 **by common spelling**, so every test word and all its variants are unseen
+in training. At prediction time the first of 8 beam outputs that is a lexicon word is taken, and the phonetic ranking
+fills the rest of the list. The phonetic method is scored on the same test words. Kaggle T4, about 17 minutes per run.
+
+| Split seed | Test words / queries | Phonetic top-1 [95% CI] | ByT5 + lexicon top-1 [95% CI] | Top-5 (phonetic / ByT5) | ByT5 raw top beam |
+|---|---|---|---|---|---|
+| 0 | 481 / 1,062 | 0.715 [0.681, 0.748] | **0.842 [0.813, 0.872]** | 0.938 / 0.958 | 0.347 |
+| 1 | 480 / 1,082 | 0.710 [0.675, 0.744] | **0.811 [0.778, 0.841]** | 0.930 / 0.957 | 0.332 |
+
+By edit distance to the common form (seed 0 / seed 1):
+
+| | Distance 1 | Distance 2 | Distance 3+ |
+|---|---|---|---|
+| Phonetic | 0.842 / 0.845 | 0.569 / 0.548 | 0.336 / 0.264 |
+| ByT5 + lexicon | 0.936 / 0.897 | 0.761 / 0.745 | 0.486 / 0.407 |
+
+- **ByT5 with the lexicon beat the phonetic key on both splits**, by 12.7 and 10.2 points, and the 95% intervals do not
+  overlap.
+- **The gain is largest on distant spellings**: about +0.20 at distance 2 and +0.15 at distance 3+.
+- **The lexicon is essential.** The raw top beam was right only 33-35% of the time: the model learns useful candidates,
+  but on unseen words its first guess is often a plausible spelling that is not the common one. Only about 80% of top
+  beams were lexicon words.
+- **Training needed only 2-3 epochs.** Validation loss was lowest at epoch 2 (seed 0) and 3 (seed 1) and rose after
+  that; the best checkpoint is the one evaluated.
+- A third split (seed 2) is queued; the table will report all three.
+
 ## Run
 ```bash
 python3 -m pip install --user pandas openpyxl rapidfuzz
