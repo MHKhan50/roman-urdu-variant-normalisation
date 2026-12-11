@@ -20,7 +20,8 @@ spelling to its common form. It is ByT5-small fine-tuned on word-variant pairs f
 bytes, it needs no Roman Urdu vocabulary.
 
 **Use it with a lexicon.** Generate 8 beams and keep the first one that is in your list of accepted spellings. On
-unseen words that gave 81-84% top-1 accuracy, against 71% for a hand-written phonetic key. The raw top beam alone was
+unseen words that gave 83% top-1 accuracy on average (81-84% over three word splits), against 71% for a
+hand-written phonetic key. The raw top beam alone was
 right only 33-35% of the time.
 
 ## Results (held-out words)
@@ -31,8 +32,9 @@ Words were split 80/10/10 by common spelling, so test words and all their varian
 |---|---|---|---|
 | Seed 0 (this checkpoint), 1,062 queries | 0.715 [0.681, 0.748] | **0.842 [0.813, 0.872]** | 0.347 |
 | Seed 1, 1,082 queries | 0.710 [0.675, 0.744] | **0.811 [0.778, 0.841]** | 0.332 |
+| Seed 2, 1,074 queries | 0.695 [0.663, 0.726] | **0.840 [0.813, 0.867]** | 0.345 |
 
-Gains were largest for spellings 2+ edits away from the common form (+0.15 to +0.20).
+Gains were largest for spellings 2+ edits away from the common form (+0.21 at distance 2, +0.13 at 3+).
 
 ## Usage
 ```python

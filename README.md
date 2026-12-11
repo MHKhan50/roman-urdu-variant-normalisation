@@ -86,23 +86,25 @@ fills the rest of the list. The phonetic method is scored on the same test words
 |---|---|---|---|---|---|
 | 0 | 481 / 1,062 | 0.715 [0.681, 0.748] | **0.842 [0.813, 0.872]** | 0.938 / 0.958 | 0.347 |
 | 1 | 480 / 1,082 | 0.710 [0.675, 0.744] | **0.811 [0.778, 0.841]** | 0.930 / 0.957 | 0.332 |
+| 2 | 480 / 1,074 | 0.695 [0.663, 0.726] | **0.840 [0.813, 0.867]** | 0.939 / 0.953 | 0.345 |
+| Mean | | 0.706 | **0.831** | 0.936 / 0.956 | 0.341 |
 
-By edit distance to the common form (seed 0 / seed 1):
+By edit distance to the common form (mean of the three splits):
 
 | | Distance 1 | Distance 2 | Distance 3+ |
 |---|---|---|---|
-| Phonetic | 0.842 / 0.845 | 0.569 / 0.548 | 0.336 / 0.264 |
-| ByT5 + lexicon | 0.936 / 0.897 | 0.761 / 0.745 | 0.486 / 0.407 |
+| Phonetic | 0.835 | 0.543 | 0.303 |
+| ByT5 + lexicon | 0.918 | 0.757 | 0.436 |
 
-- **ByT5 with the lexicon beat the phonetic key on both splits**, by 12.7 and 10.2 points, and the 95% intervals do not
-  overlap.
-- **The gain is largest on distant spellings**: about +0.20 at distance 2 and +0.15 at distance 3+.
+- **ByT5 with the lexicon beat the phonetic key on all three splits**, by 12.7, 10.2 and 14.5 points (mean +12.5), and
+  the 95% intervals do not overlap on any split.
+- **The gain is largest on distant spellings**: +0.21 at distance 2 and +0.13 at distance 3+, against +0.08 at
+  distance 1.
 - **The lexicon is essential.** The raw top beam was right only 33-35% of the time: the model learns useful candidates,
-  but on unseen words its first guess is often a plausible spelling that is not the common one. Only about 80% of top
+  but on unseen words its first guess is often a plausible spelling that is not the common one. Only 80-82% of top
   beams were lexicon words.
-- **Training needed only 2-3 epochs.** Validation loss was lowest at epoch 2 (seed 0) and 3 (seed 1) and rose after
-  that; the best checkpoint is the one evaluated.
-- A third split (seed 2) is queued; the table will report all three.
+- **Training needed only 2-3 epochs.** Validation loss was lowest at epoch 2, 3 and 2 and rose after that; the best
+  checkpoint is the one evaluated.
 - Model: [MHkhan50/roman-urdu-byt5-small-spelling-normaliser](https://huggingface.co/MHkhan50/roman-urdu-byt5-small-spelling-normaliser) (split seed 0). Local demo: `pip install gradio transformers torch && python hf/space/app.py`.
 
 ## Run
