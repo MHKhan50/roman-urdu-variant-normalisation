@@ -2,7 +2,7 @@
 
 **How well do simple normalisers map Roman Urdu spelling variants to one common spelling?**
 
-Version `0.2.0` · Python 3.9+ · CPU only · optional `rapidfuzz` for speed
+Version `0.3.0` · Python 3.9+ · baselines on CPU (optional `rapidfuzz` for speed); ByT5 models on a Kaggle GPU
 
 Roman Urdu has no standard spelling: *bohat, bhot, bohut* and *achha, acha* are the same words. Systems that read Roman
 Urdu (sentiment classifiers, search, agents) often normalise spelling first. This project measures, on a published
@@ -109,21 +109,21 @@ By edit distance to the common form (mean of the three splits):
 
 ### Does a bigger model help? ByT5-base
 
-Same splits, lexicon step and evaluation, with `google/byt5-base` (about twice the parameters), 4 epochs, batch 32,
-the same learning rate (3e-4). Kaggle T4, about 18 minutes per split.
+Same splits, lexicon step and evaluation with `google/byt5-base` (about twice the parameters), batch 32, in two
+settings: the small model's learning rate (3e-4, 4 epochs), and a lower one (1e-4, 2 epochs). Kaggle T4.
 
-| Split seed | ByT5-small + lexicon | ByT5-base + lexicon [95% CI] | Base raw top beam |
+| Split seed | ByT5-small + lexicon | Base, lr 3e-4 | Base, lr 1e-4 [95% CI] |
 |---|---|---|---|
-| 0 | 0.811 | 0.760 [0.725, 0.793] | 0.336 |
-| 1 | 0.842 | 0.779 [0.746, 0.810] | 0.325 |
-| 2 | 0.840 | 0.783 [0.748, 0.815] | 0.342 |
-| Mean | **0.831** | 0.774 | 0.334 |
+| 0 | 0.811 | 0.760 | 0.820 [0.788, 0.850] |
+| 1 | 0.842 | 0.779 | 0.836 [0.807, 0.865] |
+| 2 | 0.840 | 0.783 | 0.842 [0.812, 0.867] |
+| Mean | 0.831 | 0.774 | **0.833** |
 
-- **With this recipe the larger model was worse on every split**, by 5.1-6.3 points (mean -5.7), though still above the
-  phonetic key (0.706).
-- **It over-fitted sooner**: validation loss was lowest after the first epoch on all three splits and rose from then on.
-  The learning rate was not re-tuned for the larger model, so this shows that size alone does not help here, not that
-  ByT5-base cannot do better.
+- **With the small model's learning rate the larger model over-fitted** after one epoch and was 5.7 points worse.
+- **With a lower learning rate it matched the small model** (mean 0.833 vs 0.831; per split +0.008, -0.006, +0.002)
+  but did not beat it. Validation loss was still falling after two epochs, so longer training might add a little.
+- **Twice the parameters bought no measurable gain here**, so the small model is the one released: it is faster and
+  fits in a browser.
 
 ## Run
 ```bash

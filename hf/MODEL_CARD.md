@@ -56,7 +56,8 @@ print(normalise("khushee"))
 ```
 
 ## Training
-ByT5-base trained the same way was worse (0.774 mean top-1 with the lexicon), so the small model is released.
+ByT5-base (twice the size) reached the same accuracy only with a lower learning rate (0.833 vs 0.831 mean top-1
+with the lexicon), so the smaller model is released.
 
 - Base: `google/byt5-small`; AdamW, learning rate 3e-4, batch 64, linear decay with 100 warm-up steps, 8 epochs.
 - The checkpoint with the lowest validation loss is kept (epoch 3 for this split).
