@@ -18,27 +18,14 @@ from beam import beam_search, encode  # noqa: E402
 REPO = "MHkhan50/roman-urdu-byt5-small-spelling-normaliser"
 
 
-def load_pairs(root="/kaggle/input"):
-    import glob
-    import pandas as pd
-    for f in sorted(glob.glob(f"{root}/**/*", recursive=True)):
-        if not os.path.isfile(f) or not f.lower().endswith((".xlsx", ".xls", ".csv")):
-            continue
-        sheets = {"csv": pd.read_csv(f)} if f.lower().endswith(".csv") else pd.read_excel(f, sheet_name=None)
-        for df in sheets.values():
-            cols = {c: str(c).lower().replace(" ", "").replace("_", "-") for c in df.columns}
-            com = [c for c, n in cols.items() if n.startswith("common")]
-            var = [c for c, n in cols.items() if n.startswith("var")]
-            if com and var:
-                pairs = []
-                for _, r in df.iterrows():
-                    c = str(r[com[0]]).strip().lower()
-                    for v in var:
-                        if isinstance(r[v], str) and r[v].strip() and r[v].strip().lower() != c:
-                            pairs.append((r[v].strip().lower(), c))
-                print(f"word sheet: {f} ({len(pairs)} variant pairs)", flush=True)
-                return pairs
-    raise FileNotFoundError("no RUWV-NSR word sheet under " + root)
+def load_pairs():
+    """The same word-sheet finder and loader as the training runs (gpu/byt5_normaliser.py)."""
+    root = HERE.parents[1]
+    sys.path[:0] = [str(root / "src"), str(root / "gpu")]
+    from byt5_normaliser import find_sheet
+    from variantlab.data import load_ruwv
+    pairs = load_ruwv(find_sheet())
+    return [(v, c) for v, c in pairs if v != c]
 
 
 def export(model, out):
