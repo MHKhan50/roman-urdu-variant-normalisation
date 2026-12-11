@@ -126,6 +126,37 @@ def train_and_predict(train, val, test_variants, out_dir, epochs=8, lr=3e-4, bs=
     return preds, history
 
 
+def find_sheet(root="/kaggle/input", work="ruwv_extracted"):
+    """Find the RUWV-NSR word sheet under root: .xlsx/.xls/.csv, inside zip files too, any sheet name.
+    Returns a CSV path with the word-variation columns."""
+    import zipfile
+    import pandas as pd
+    files = [f for f in glob.glob(f"{root}/**/*", recursive=True) if os.path.isfile(f)]
+    print("input files:", [os.path.relpath(f, root) for f in files][:30], flush=True)
+    for f in files:
+        if zipfile.is_zipfile(f) and not f.lower().endswith((".xlsx", ".xls")):
+            with zipfile.ZipFile(f) as z:
+                z.extractall(work)
+    files += [f for f in glob.glob(f"{work}/**/*", recursive=True) if os.path.isfile(f)]
+    for f in files:
+        try:
+            if f.lower().endswith(".csv"):
+                sheets = {"csv": pd.read_csv(f)}
+            else:                                   # xlsx/xls, or a file saved without an extension
+                sheets = pd.read_excel(f, sheet_name=None)
+        except Exception:
+            continue
+        for name, df in sheets.items():
+            cols = [str(c).lower().replace(" ", "").replace("_", "-") for c in df.columns]
+            if any(c.startswith("common") for c in cols) and any(c.startswith("var") for c in cols):
+                out = Path(work) / "ruwv_word_sheet.csv"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                df.to_csv(out, index=False)
+                print(f"word sheet: {os.path.basename(f)} / {name} ({len(df)} rows)", flush=True)
+                return str(out)
+    raise FileNotFoundError("no sheet with Var-* and common columns under " + root)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=None, help="RUWV-NSR word sheet; default: first .xlsx under /kaggle/input")
@@ -133,7 +164,7 @@ def main(argv=None):
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
-    path = a.data or sorted(glob.glob("/kaggle/input/**/*.xlsx", recursive=True))[0]
+    path = a.data or find_sheet()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     pairs = load_ruwv(path)
     parts = split_words(pairs, a.seed)
