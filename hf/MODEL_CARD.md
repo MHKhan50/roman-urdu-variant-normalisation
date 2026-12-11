@@ -77,4 +77,5 @@ doi:10.17632/v5jfhsvtmd.5 (CC BY 4.0). The dataset is not redistributed here.
 A small Gradio app is in the code repository (`hf/space/app.py`); run it locally with `pip install gradio transformers torch` and `python hf/space/app.py`.
 
 ## Code
-https://github.com/MHKhan50/roman-urdu-variant-normalisation (`gpu/byt5_normaliser.py`)
+https://github.com/MHKhan50/roman-urdu-variant-normalisation (`gpu/byt5_normaliser.py`); archived release:
+https://doi.org/10.5281/zenodo.25106511 (v0.3.0)

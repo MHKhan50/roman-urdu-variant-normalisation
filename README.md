@@ -1,5 +1,7 @@
 # Roman Urdu Variant Normalisation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25106511.svg)](https://doi.org/10.5281/zenodo.25106511)
+
 **How well do simple normalisers map Roman Urdu spelling variants to one common spelling?**
 
 Version `0.3.0` · Python 3.9+ · baselines on CPU (optional `rapidfuzz` for speed); ByT5 models on a Kaggle GPU
