@@ -101,8 +101,8 @@ By edit distance to the common form (mean of the three splits):
 - **The gain is largest on distant spellings**: +0.21 at distance 2 and +0.13 at distance 3+, against +0.08 at
   distance 1.
 - **The lexicon is essential.** The raw top beam was right only 33-35% of the time: the model learns useful candidates,
-  but on unseen words its first guess is often a plausible spelling that is not the common one. Only 80-82% of top
-  beams were lexicon words.
+  but on unseen words its first guess is often a plausible spelling that is not the common one. For 18-20% of variants
+  none of the 8 beams was a lexicon word, so the phonetic ranking decided.
 - **Training needed only 2-3 epochs.** Validation loss was lowest at epoch 2, 3 and 2 and rose after that; the best
   checkpoint is the one evaluated.
 - Model: [MHkhan50/roman-urdu-byt5-small-spelling-normaliser](https://huggingface.co/MHkhan50/roman-urdu-byt5-small-spelling-normaliser) (split seed 0). Local demo: `pip install gradio transformers torch && python hf/space/app.py`.

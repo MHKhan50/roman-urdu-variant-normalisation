@@ -75,13 +75,14 @@ def evaluate(qs, preds: dict, n_boot=1000, seed=0):
     return out
 
 
-def train_and_predict(train, val, test_variants, out_dir, epochs=8, lr=3e-4, bs=64, seed=0, beams=8, log=print):
+def train_and_predict(train, val, test_variants, out_dir, epochs=8, lr=3e-4, bs=64, seed=0, beams=8, log=print,
+                      model_name="google/byt5-small"):
     import torch
     from transformers import AutoTokenizer, T5ForConditionalGeneration
     torch.manual_seed(seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    tok = AutoTokenizer.from_pretrained("google/byt5-small")
-    model = T5ForConditionalGeneration.from_pretrained("google/byt5-small").to(dev)
+    tok = AutoTokenizer.from_pretrained(model_name)
+    model = T5ForConditionalGeneration.from_pretrained(model_name).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     data = list(train)
     steps = epochs * ((len(data) + bs - 1) // bs)
@@ -163,6 +164,8 @@ def main(argv=None):
     ap.add_argument("--out", default="byt5_results")
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--model", default="google/byt5-small")
+    ap.add_argument("--bs", type=int, default=64)
     a = ap.parse_args(argv)
     path = a.data or find_sheet()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -174,7 +177,8 @@ def main(argv=None):
     test_q = queries(parts["test"])
     print(f"{len(pairs)} pairs; train {len(parts['train'])}, val {len(parts['val'])}; "
           f"{len(test_q)} test queries from {len({min(cs) for _, cs in test_q})} unseen words", flush=True)
-    beams, history = train_and_predict(parts["train"], parts["val"], [v for v, _ in test_q], out, a.epochs, seed=a.seed)
+    beams, history = train_and_predict(parts["train"], parts["val"], [v for v, _ in test_q], out, a.epochs,
+                                        bs=a.bs, seed=a.seed, model_name=a.model)
     phon = [norm.phonetic(v, 10) for v, _ in test_q]
     preds = {"phonetic": phon,
              "byt5_lexicon_then_phonetic": [combine(b, lexset, p) for b, p in zip(beams, phon)],
@@ -182,6 +186,7 @@ def main(argv=None):
     res = evaluate(test_q, preds, seed=a.seed)
     res["byt5_beam_in_lexicon_share"] = float(np.mean([any(x in lexset for x in b) for b in beams]))
     res["history"], res["data_file"] = history, os.path.basename(path)
+    res["model"], res["epochs"], res["batch_size"] = a.model, a.epochs, a.bs
     (out / "summary.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({m: {k: res[m][k] for k in ("top1", "lo", "hi", "top5")} for m in preds}, indent=1))
 
