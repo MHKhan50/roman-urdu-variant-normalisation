@@ -30,8 +30,8 @@ Words were split 80/10/10 by common spelling, so test words and all their varian
 
 | Split | Phonetic key + edit distance | This model + lexicon | Raw top beam |
 |---|---|---|---|
-| Seed 0 (this checkpoint), 1,062 queries | 0.715 [0.681, 0.748] | **0.842 [0.813, 0.872]** | 0.347 |
-| Seed 1, 1,082 queries | 0.710 [0.675, 0.744] | **0.811 [0.778, 0.841]** | 0.332 |
+| Seed 0 (this checkpoint), 1,082 queries | 0.710 [0.675, 0.744] | **0.811 [0.778, 0.841]** | 0.332 |
+| Seed 1, 1,062 queries | 0.715 [0.681, 0.748] | **0.842 [0.813, 0.872]** | 0.347 |
 | Seed 2, 1,074 queries | 0.695 [0.663, 0.726] | **0.840 [0.813, 0.867]** | 0.345 |
 
 Gains were largest for spellings 2+ edits away from the common form (+0.21 at distance 2, +0.13 at 3+).
@@ -56,8 +56,10 @@ print(normalise("khushee"))
 ```
 
 ## Training
+ByT5-base trained the same way was worse (0.774 mean top-1 with the lexicon), so the small model is released.
+
 - Base: `google/byt5-small`; AdamW, learning rate 3e-4, batch 64, linear decay with 100 warm-up steps, 8 epochs.
-- The checkpoint with the lowest validation loss is kept (epoch 2 for this split).
+- The checkpoint with the lowest validation loss is kept (epoch 3 for this split).
 - One Kaggle T4 GPU, about 17 minutes.
 
 ## Data

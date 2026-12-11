@@ -84,8 +84,8 @@ fills the rest of the list. The phonetic method is scored on the same test words
 
 | Split seed | Test words / queries | Phonetic top-1 [95% CI] | ByT5 + lexicon top-1 [95% CI] | Top-5 (phonetic / ByT5) | ByT5 raw top beam |
 |---|---|---|---|---|---|
-| 0 | 481 / 1,062 | 0.715 [0.681, 0.748] | **0.842 [0.813, 0.872]** | 0.938 / 0.958 | 0.347 |
-| 1 | 480 / 1,082 | 0.710 [0.675, 0.744] | **0.811 [0.778, 0.841]** | 0.930 / 0.957 | 0.332 |
+| 0 | 480 / 1,082 | 0.710 [0.675, 0.744] | **0.811 [0.778, 0.841]** | 0.930 / 0.957 | 0.332 |
+| 1 | 481 / 1,062 | 0.715 [0.681, 0.748] | **0.842 [0.813, 0.872]** | 0.938 / 0.958 | 0.347 |
 | 2 | 480 / 1,074 | 0.695 [0.663, 0.726] | **0.840 [0.813, 0.867]** | 0.939 / 0.953 | 0.345 |
 | Mean | | 0.706 | **0.831** | 0.936 / 0.956 | 0.341 |
 
@@ -96,16 +96,34 @@ By edit distance to the common form (mean of the three splits):
 | Phonetic | 0.835 | 0.543 | 0.303 |
 | ByT5 + lexicon | 0.918 | 0.757 | 0.436 |
 
-- **ByT5 with the lexicon beat the phonetic key on all three splits**, by 12.7, 10.2 and 14.5 points (mean +12.5), and
+- **ByT5 with the lexicon beat the phonetic key on all three splits**, by 10.2, 12.7 and 14.5 points (mean +12.5), and
   the 95% intervals do not overlap on any split.
 - **The gain is largest on distant spellings**: +0.21 at distance 2 and +0.13 at distance 3+, against +0.08 at
   distance 1.
 - **The lexicon is essential.** The raw top beam was right only 33-35% of the time: the model learns useful candidates,
   but on unseen words its first guess is often a plausible spelling that is not the common one. For 18-20% of variants
   none of the 8 beams was a lexicon word, so the phonetic ranking decided.
-- **Training needed only 2-3 epochs.** Validation loss was lowest at epoch 2, 3 and 2 and rose after that; the best
+- **Training needed only 2-3 epochs.** Validation loss was lowest at epoch 3, 2 and 2 and rose after that; the best
   checkpoint is the one evaluated.
 - Model: [MHkhan50/roman-urdu-byt5-small-spelling-normaliser](https://huggingface.co/MHkhan50/roman-urdu-byt5-small-spelling-normaliser) (split seed 0). Local demo: `pip install gradio transformers torch && python hf/space/app.py`.
+
+### Does a bigger model help? ByT5-base
+
+Same splits, lexicon step and evaluation, with `google/byt5-base` (about twice the parameters), 4 epochs, batch 32,
+the same learning rate (3e-4). Kaggle T4, about 18 minutes per split.
+
+| Split seed | ByT5-small + lexicon | ByT5-base + lexicon [95% CI] | Base raw top beam |
+|---|---|---|---|
+| 0 | 0.811 | 0.760 [0.725, 0.793] | 0.336 |
+| 1 | 0.842 | 0.779 [0.746, 0.810] | 0.325 |
+| 2 | 0.840 | 0.783 [0.748, 0.815] | 0.342 |
+| Mean | **0.831** | 0.774 | 0.334 |
+
+- **With this recipe the larger model was worse on every split**, by 5.1-6.3 points (mean -5.7), though still above the
+  phonetic key (0.706).
+- **It over-fitted sooner**: validation loss was lowest after the first epoch on all three splits and rose from then on.
+  The learning rate was not re-tuned for the larger model, so this shows that size alone does not help here, not that
+  ByT5-base cannot do better.
 
 ## Run
 ```bash
