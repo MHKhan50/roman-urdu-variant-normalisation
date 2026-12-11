@@ -103,7 +103,7 @@ By edit distance to the common form (seed 0 / seed 1):
 - **Training needed only 2-3 epochs.** Validation loss was lowest at epoch 2 (seed 0) and 3 (seed 1) and rose after
   that; the best checkpoint is the one evaluated.
 - A third split (seed 2) is queued; the table will report all three.
-- Model: [MHkhan50/roman-urdu-byt5-small-spelling-normaliser](https://huggingface.co/MHkhan50/roman-urdu-byt5-small-spelling-normaliser) (split seed 0); demo: [Space](https://huggingface.co/spaces/MHkhan50/roman-urdu-spelling-normaliser).
+- Model: [MHkhan50/roman-urdu-byt5-small-spelling-normaliser](https://huggingface.co/MHkhan50/roman-urdu-byt5-small-spelling-normaliser) (split seed 0). Local demo: `pip install gradio transformers torch && python hf/space/app.py`.
 
 ## Run
 ```bash
