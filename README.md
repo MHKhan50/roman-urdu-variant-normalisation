@@ -33,6 +33,8 @@ normaliser), and the share that share their common form's phonetic key.
 
 ## Results
 
+![Top-1 accuracy by method and by edit distance](figures/top1_by_distance.png)
+
 **Data.** RUWV-NSR, Roman Urdu Word Variations and Normalized Sentiment Review Dataset
 (Mendeley Data, v5, doi:10.17632/v5jfhsvtmd.5). The word sheet gives 10,865 variant
 spellings of 4,837 words. Each variant is mapped to one of 5,211 common spellings.
