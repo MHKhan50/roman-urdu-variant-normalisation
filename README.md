@@ -148,3 +148,9 @@ https://doi.org/10.1016/j.dib.2024.111170
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The RUWV-NSR data keep their own licence.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
