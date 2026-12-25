@@ -1,6 +1,7 @@
 # Roman Urdu Variant Normalisation
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25106511.svg)](https://doi.org/10.5281/zenodo.25106511)
+[![tests](https://github.com/MHKhan50/roman-urdu-variant-normalisation/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/roman-urdu-variant-normalisation/actions/workflows/tests.yml)
 
 **How well do simple normalisers map Roman Urdu spelling variants to one common spelling?**
 
