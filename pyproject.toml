@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roman-urdu-variant-normalisation"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evaluating simple Roman Urdu spelling normalisers on a published variant lexicon."
 requires-python = ">=3.9"
 license = {text = "MIT"}
