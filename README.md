@@ -147,6 +147,11 @@ Soomro, M. A., Memon, R. N., Chandio, A. A., Leghari, M., & Soomro, M. H. (2024)
 spelling variations for sentence level sentiment analysis. *Data in Brief*, 57, 111170.
 https://doi.org/10.1016/j.dib.2024.111170
 
+## Datasets, models and demos
+
+- RUWV-NSR word variations (Kaggle): <https://www.kaggle.com/datasets/muzammalhussain11/ruwv-nsr-word-variations>
+- Demo (Hugging Face Space): <https://huggingface.co/spaces/MHkhan50/roman-urdu-spelling-normaliser>
+
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The RUWV-NSR data keep their own licence.
 
